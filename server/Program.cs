@@ -2,8 +2,10 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://localhost:5070");
+var conexion = builder.Configuration.GetConnectionString("MySql")
+    ?? "Server=localhost;Port=3306;Database=semana5;User=root;";
 builder.Services.AddDbContext<ClientesDb>(options =>
-    options.UseSqlite("Data Source=clientes.db"));
+    options.UseMySql(conexion, new MySqlServerVersion(new Version(8, 0, 0))));
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy =>
         policy.WithOrigins("http://localhost:4200")
